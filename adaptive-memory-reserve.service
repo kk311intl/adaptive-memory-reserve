@@ -1,0 +1,33 @@
+[Unit]
+Description=Adaptive anonymous memory reserve
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/adaptive-memory-reserve/adaptive_memory_reserve.py
+Environment=TARGET_RATIO=0.30
+Environment=HEADROOM_MIB=1024
+Environment=STEP_MIB=128
+Environment=INTERVAL_SECONDS=2
+Restart=always
+RestartSec=5
+Nice=19
+OOMScoreAdjust=1000
+CPUWeight=1
+IOWeight=1
+MemoryHigh=6G
+MemoryMax=7G
+MemorySwapMax=0
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictSUIDSGID=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target
