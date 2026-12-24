@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-# 把整機記憶體用量撐到 TARGET_RATIO（Oracle Always Free 的 A1 在 7 天內 CPU、網路、記憶體都低於 20% 會被判定閒置）。
-# 其他程式用得多時每輪退回一塊；可用記憶體不超過 HEADROOM_MIB 時不再佔用。範例 unit 設 OOMScoreAdjust=1000，記憶體不足時最先被砍。
-# 日誌只在佔用量變動時寫，另每 HEARTBEAT_SECONDS 秒一行心跳。
+# Keeps the host's memory use at TARGET_RATIO. Oracle Always Free counts an A1 instance as idle when CPU, network and
+# memory all stay below 20% for 7 days.
+# Gives back one block per round when other programs need more, and takes none while available memory is at or below
+# HEADROOM_MIB. The sample unit sets OOMScoreAdjust=1000, so it is killed first when memory runs out.
+# Logs when the reserve changes, plus one line every HEARTBEAT_SECONDS.
 import mmap
 import os
 import signal
